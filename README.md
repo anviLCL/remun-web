@@ -51,3 +51,15 @@ npm run start
 Credenciales iniciales precargadas:
 - **Correo:** `admin@agrotrigo.cl`
 - **Contraseña:** `admin123`
+
+## Despliegue en Railway
+
+El repositorio incluye `Dockerfile` (con **Node.js 22** para `node:sqlite`), `.dockerignore` y `railway.toml` listos para desplegar:
+
+1. En [Railway](https://railway.com), crea un proyecto nuevo → **Deploy from GitHub repo** → selecciona `anviLCL/remun-web`.
+2. Agrega un **Volume** al servicio con **Mount Path** `/app/data` (indispensable para que la base de datos SQLite `remunweb.db` persista entre despliegues).
+3. En la pestaña **Variables**, configura:
+   - `REMUNWEB_REQUIRE_LOGIN=true`
+   - `REMUNWEB_SECRET=<una-clave-larga-y-aleatoria>`
+4. En **Settings → Networking**, haz clic en **Generate Domain** para obtener tu URL pública con HTTPS.
+
